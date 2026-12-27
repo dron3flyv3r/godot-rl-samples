@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/training/rl_academy.gd" id="academy"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/Config/RLPocaConfig.cs" id="poca"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/Config/RLAdamConfig.cs" id="adam"]
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/generated/rl_arena_copies.gd" id="copies"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/SelfPlay/RLSelfPlay.cs" id="self_play"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/SelfPlay/RLHeuristicOpponent.cs" id="heuristic"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/MultiProcess/RLMultiProcess.cs" id="workers"]
+[ext_resource type="PackedScene" path="res://samples/mini_football/agent/match.tscn" id="match"]
+
+[sub_resource type="Resource" id="optimizer"]
+script = ExtResource("adam")
+LearningRate = 0.0007
+
+[sub_resource type="Resource" id="algorithm"]
+script = ExtResource("poca")
+StepsPerUpdate = 16384
+BatchSize = 2048
+Epochs = 3
+Gamma = 0.99
+EntropyCoef = 0.003
+CriticUnits = 64
+AttentionHeads = 2
+Optimizer = SubResource("optimizer")
+CriticOptimizer = SubResource("optimizer")
+
+[sub_resource type="Resource" id="idle"]
+script = ExtResource("heuristic")
+Weight = 0.15
+Rating = 1000.0
+
+[node name="Training" type="Node"]
+script = ExtResource("academy")
+default_algorithm = SubResource("algorithm")
+total_steps = 6000000
+time_scale = 16.0
+
+[node name="Workers" type="Node" parent="."]
+script = ExtResource("workers")
+
+[node name="Matches" type="Node2D" parent="."]
+script = ExtResource("copies")
+scene = ExtResource("match")
+copies = 16
+spacing = 800.0
+
+[node name="SelfPlay" type="Node" parent="."]
+script = ExtResource("self_play")
+SnapshotEverySteps = 200000
+PoolSize = 30
+Opponents = Array[Object]([SubResource("idle")])

@@ -1,0 +1,14 @@
+[remap]
+
+importer="godot_rl.rlmodel"
+type="Resource"
+uid="uid://cujg5ha1iqgi8"
+path="res://.godot/imported/reach_3d.rlmodel-817cd16dce5c19eab83b6f95969a4267.res"
+
+[deps]
+
+source_file="res://samples/reach_target_3d/agent/models/reach_3d.rlmodel"
+dest_files=["res://.godot/imported/reach_3d.rlmodel-817cd16dce5c19eab83b6f95969a4267.res"]
+
+[params]
+

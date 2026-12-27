@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://samples/gem_field/game/hazard.gd" id="1_hazard"]
+
+[sub_resource type="CircleShape2D" id="shape"]
+radius = 14.0
+
+[node name="Hazard" type="CharacterBody2D" groups=["hazard"]]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_hazard")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("shape")
+
+[node name="Glow" type="Polygon2D" parent="."]
+color = Color(1, 0.3, 0.3, 0.14)
+polygon = PackedVector2Array(24, 0, 23.18, 6.212, 20.78, 12, 16.97, 16.97, 12, 20.78, 6.212, 23.18, 1.47e-15, 24, -6.212, 23.18, -12, 20.78, -16.97, 16.97, -20.78, 12, -23.18, 6.212, -24, 2.939e-15, -23.18, -6.212, -20.78, -12, -16.97, -16.97, -12, -20.78, -6.212, -23.18, -4.409e-15, -24, 6.212, -23.18, 12, -20.78, 16.97, -16.97, 20.78, -12, 23.18, -6.212)
+
+[node name="Look" type="Polygon2D" parent="."]
+color = Color(0.93, 0.3, 0.32, 1)
+polygon = PackedVector2Array(18, 0, 10.34, 3.762, 13.79, 11.57, 5.5, 9.526, 3.126, 17.73, -1.91, 10.83, -9, 15.59, -8.426, 7.071, -16.91, 6.156, -11, 1.347e-15, -16.91, -6.156, -8.426, -7.071, -9, -15.59, -1.91, -10.83, 3.126, -17.73, 5.5, -9.526, 13.79, -11.57, 10.34, -3.762)
+
+[node name="Ring" type="Polygon2D" parent="Look"]
+color = Color(0.55, 0.1, 0.18, 1)
+polygon = PackedVector2Array(9, 0, 8.56, 2.781, 7.281, 5.29, 5.29, 7.281, 2.781, 8.56, 5.511e-16, 9, -2.781, 8.56, -5.29, 7.281, -7.281, 5.29, -8.56, 2.781, -9, 1.102e-15, -8.56, -2.781, -7.281, -5.29, -5.29, -7.281, -2.781, -8.56, -1.653e-15, -9, 2.781, -8.56, 5.29, -7.281, 7.281, -5.29, 8.56, -2.781)
+
+[node name="Core" type="Polygon2D" parent="Look"]
+color = Color(1, 0.72, 0.4, 1)
+polygon = PackedVector2Array(4.5, 0, 4.157, 1.722, 3.182, 3.182, 1.722, 4.157, 2.755e-16, 4.5, -1.722, 4.157, -3.182, 3.182, -4.157, 1.722, -4.5, 5.511e-16, -4.157, -1.722, -3.182, -3.182, -1.722, -4.157, -8.266e-16, -4.5, 1.722, -4.157, 3.182, -3.182, 4.157, -1.722)

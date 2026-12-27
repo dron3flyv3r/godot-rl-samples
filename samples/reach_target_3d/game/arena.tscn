@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://samples/reach_target_3d/game/arena.gd" id="1_arena"]
+
+[sub_resource type="BoxShape3D" id="floor_shape"]
+size = Vector3(14, 1, 14)
+
+[sub_resource type="BoxMesh" id="floor_mesh"]
+size = Vector3(14, 1, 14)
+
+[sub_resource type="StandardMaterial3D" id="floor_material"]
+albedo_color = Color(0.2, 0.22, 0.27, 1)
+
+[sub_resource type="BoxShape3D" id="wall_long_shape"]
+size = Vector3(16, 2, 1)
+
+[sub_resource type="BoxMesh" id="wall_long_mesh"]
+size = Vector3(16, 2, 1)
+
+[sub_resource type="BoxShape3D" id="wall_short_shape"]
+size = Vector3(1, 2, 14)
+
+[sub_resource type="BoxMesh" id="wall_short_mesh"]
+size = Vector3(1, 2, 14)
+
+[sub_resource type="StandardMaterial3D" id="wall_material"]
+albedo_color = Color(0.5, 0.53, 0.6, 1)
+
+[sub_resource type="CylinderShape3D" id="goal_shape"]
+height = 1.0
+radius = 0.6
+
+[sub_resource type="CylinderMesh" id="goal_mesh"]
+top_radius = 0.6
+bottom_radius = 0.6
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="goal_material"]
+albedo_color = Color(0.25, 0.85, 0.4, 1)
+
+[sub_resource type="CylinderShape3D" id="hazard_shape"]
+height = 1.0
+radius = 1.0
+
+[sub_resource type="CylinderMesh" id="hazard_mesh"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="hazard_material"]
+albedo_color = Color(0.9, 0.3, 0.25, 1)
+
+[sub_resource type="SphereShape3D" id="player_shape"]
+radius = 0.35
+
+[sub_resource type="SphereMesh" id="player_mesh"]
+radius = 0.35
+height = 0.7
+
+[sub_resource type="StandardMaterial3D" id="player_material"]
+albedo_color = Color(0.35, 0.6, 1, 1)
+
+[node name="Arena" type="Node3D"]
+script = ExtResource("1_arena")
+
+[node name="Floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("floor_shape")
+
+[node name="Look" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("floor_mesh")
+surface_material_override/0 = SubResource("floor_material")
+
+[node name="Walls" type="StaticBody3D" parent="." groups=["wall"]]
+
+[node name="North" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -7.5)
+shape = SubResource("wall_long_shape")
+
+[node name="NorthLook" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -7.5)
+mesh = SubResource("wall_long_mesh")
+surface_material_override/0 = SubResource("wall_material")
+
+[node name="South" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 7.5)
+shape = SubResource("wall_long_shape")
+
+[node name="SouthLook" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 7.5)
+mesh = SubResource("wall_long_mesh")
+surface_material_override/0 = SubResource("wall_material")
+
+[node name="West" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 1, 0)
+shape = SubResource("wall_short_shape")
+
+[node name="WestLook" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 1, 0)
+mesh = SubResource("wall_short_mesh")
+surface_material_override/0 = SubResource("wall_material")
+
+[node name="East" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1, 0)
+shape = SubResource("wall_short_shape")
+
+[node name="EastLook" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1, 0)
+mesh = SubResource("wall_short_mesh")
+surface_material_override/0 = SubResource("wall_material")
+
+[node name="Goal" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, -4)
+
+[node name="Shape" type="CollisionShape3D" parent="Goal"]
+shape = SubResource("goal_shape")
+
+[node name="Look" type="MeshInstance3D" parent="Goal"]
+mesh = SubResource("goal_mesh")
+surface_material_override/0 = SubResource("goal_material")
+
+[node name="Hazard" type="Area3D" parent="." groups=["hazard"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Hazard"]
+shape = SubResource("hazard_shape")
+
+[node name="Look" type="MeshInstance3D" parent="Hazard"]
+mesh = SubResource("hazard_mesh")
+surface_material_override/0 = SubResource("hazard_material")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 4)
+motion_mode = 1
+
+[node name="Shape" type="CollisionShape3D" parent="Player"]
+shape = SubResource("player_shape")
+
+[node name="Look" type="MeshInstance3D" parent="Player"]
+mesh = SubResource("player_mesh")
+surface_material_override/0 = SubResource("player_material")

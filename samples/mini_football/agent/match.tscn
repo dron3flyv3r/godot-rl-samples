@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://samples/mini_football/agent/football_match.gd" id="match"]
+[ext_resource type="Script" path="res://samples/mini_football/game/football_pitch.gd" id="pitch"]
+[ext_resource type="Script" path="res://samples/mini_football/game/football_ball.gd" id="ball"]
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/generated/rl_team_2d.gd" id="team"]
+[ext_resource type="PackedScene" path="res://samples/mini_football/agent/player_with_agent.tscn" id="player"]
+
+[node name="Match" type="Node2D"]
+script = ExtResource("match")
+
+[node name="Pitch" type="Node2D" parent="."]
+script = ExtResource("pitch")
+
+[node name="Red" type="Node2D" parent="."]
+script = ExtResource("team")
+
+[node name="Player1" parent="Red" instance=ExtResource("player")]
+position = Vector2(-70, 0)
+
+[node name="Player2" parent="Red" instance=ExtResource("player")]
+position = Vector2(-180, -80)
+
+[node name="Player3" parent="Red" instance=ExtResource("player")]
+position = Vector2(-180, 80)
+
+[node name="Blue" type="Node2D" parent="."]
+rotation = 3.1415927
+script = ExtResource("team")
+
+[node name="Player1" parent="Blue" instance=ExtResource("player")]
+position = Vector2(-70, 0)
+color = Color(0.35, 0.62, 1, 1)
+
+[node name="Player2" parent="Blue" instance=ExtResource("player")]
+position = Vector2(-180, -80)
+color = Color(0.35, 0.62, 1, 1)
+
+[node name="Player3" parent="Blue" instance=ExtResource("player")]
+position = Vector2(-180, 80)
+color = Color(0.35, 0.62, 1, 1)
+
+[node name="Ball" type="Node2D" parent="."]
+script = ExtResource("ball")

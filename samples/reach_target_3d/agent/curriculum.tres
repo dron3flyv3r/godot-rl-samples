@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="RLCurriculum" format=3]
+
+[ext_resource type="Script" path="res://addons/godot_rl/training/Curriculum/rl_lesson.gd" id="1_21qr8"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/Curriculum/rl_lesson_goal.gd" id="2_q7dnf"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/Curriculum/rl_param_value.gd" id="3_drpu1"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/Curriculum/rl_param_range.gd" id="4_7as4w"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/Curriculum/rl_param_constant.gd" id="5_hnsfe"]
+[ext_resource type="Script" path="res://samples/reach_target_3d/agent/reach_params.gd" id="6_r0nme"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/Curriculum/rl_curriculum.gd" id="7_kdh8v"]
+
+[sub_resource type="Resource" id="Resource_k1f3d"]
+script = ExtResource("2_q7dnf")
+
+[sub_resource type="Resource" id="Resource_5uja1"]
+script = ExtResource("4_7as4w")
+min = 1.5
+max = 3.0
+
+[sub_resource type="Resource" id="Resource_5muca"]
+script = ExtResource("5_hnsfe")
+
+[sub_resource type="Resource" id="Resource_t27fl"]
+script = ExtResource("1_21qr8")
+name = "near"
+values = Dictionary[StringName, ExtResource("3_drpu1")]({
+&"hazard_on_path": SubResource("Resource_5muca"),
+&"target_distance": SubResource("Resource_5uja1")
+})
+goal = SubResource("Resource_k1f3d")
+
+[sub_resource type="Resource" id="Resource_ef0ui"]
+script = ExtResource("2_q7dnf")
+
+[sub_resource type="Resource" id="Resource_0saf4"]
+script = ExtResource("4_7as4w")
+min = 3.0
+max = 6.0
+
+[sub_resource type="Resource" id="Resource_4kc30"]
+script = ExtResource("1_21qr8")
+name = "middle"
+values = Dictionary[StringName, ExtResource("3_drpu1")]({
+&"target_distance": SubResource("Resource_0saf4")
+})
+goal = SubResource("Resource_ef0ui")
+
+[sub_resource type="Resource" id="Resource_kr8qs"]
+script = ExtResource("4_7as4w")
+min = 5.0
+max = 9.0
+
+[sub_resource type="Resource" id="Resource_7a83j"]
+script = ExtResource("5_hnsfe")
+value = 1.0
+
+[sub_resource type="Resource" id="Resource_vd2nx"]
+script = ExtResource("1_21qr8")
+name = "far"
+values = Dictionary[StringName, ExtResource("3_drpu1")]({
+&"hazard_on_path": SubResource("Resource_7a83j"),
+&"target_distance": SubResource("Resource_kr8qs")
+})
+
+[resource]
+script = ExtResource("7_kdh8v")
+param_set = ExtResource("6_r0nme")
+lessons = Array[ExtResource("1_21qr8")]([SubResource("Resource_t27fl"), SubResource("Resource_4kc30"), SubResource("Resource_vd2nx")])

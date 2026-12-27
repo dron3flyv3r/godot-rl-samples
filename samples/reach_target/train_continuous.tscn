@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cbjf6ldm7qja6"]
+
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/training/rl_academy.gd" id="1_academy"]
+[ext_resource type="Script" uid="uid://bwqays0kn22p1" path="res://addons/godot_rl/runtime/generated/rl_arena_copies.gd" id="2_copies"]
+[ext_resource type="Script" uid="uid://cb0oihokxwbpx" path="res://addons/godot_rl/training/Config/RLLinearSchedule.cs" id="2_m2vuw"]
+[ext_resource type="Script" uid="uid://g323rq1d0xoc" path="res://addons/godot_rl/training/Config/RLAdamConfig.cs" id="3_mrl56"]
+[ext_resource type="PackedScene" path="res://samples/reach_target/agent/arena_with_continuous_agent.tscn" id="3_play"]
+[ext_resource type="Script" uid="uid://cfjwh3wlc0euw" path="res://addons/godot_rl/training/Config/RLPpoConfig.cs" id="5_ppo"]
+[ext_resource type="Script" uid="uid://bp51ahuets53m" path="res://addons/godot_rl/training/Stopping/RLStopAtReward.cs" id="stop_at_reward"]
+
+[sub_resource type="Resource" id="Resource_mrl56"]
+script = ExtResource("2_m2vuw")
+
+[sub_resource type="Resource" id="Resource_dplyc"]
+script = ExtResource("3_mrl56")
+Epsilon = 1e-05
+LearningRateSchedule = SubResource("Resource_mrl56")
+
+[sub_resource type="Resource" id="ppo"]
+script = ExtResource("5_ppo")
+
+[node name="Training" type="Node" unique_id=1003901173]
+script = ExtResource("1_academy")
+time_scale = 16.0
+default_algorithm = SubResource("ppo")
+
+[node name="Arenas" type="Node2D" parent="." unique_id=859941608]
+script = ExtResource("2_copies")
+scene = ExtResource("3_play")
+spacing = 520.0
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1854923515]
+position = Vector2(1020, 1020)
+zoom = Vector2(0.3, 0.3)
+
+[node name="StopAtReward" type="Node" parent="." unique_id=1427690038]
+script = ExtResource("stop_at_reward")
+Reward = 1.3

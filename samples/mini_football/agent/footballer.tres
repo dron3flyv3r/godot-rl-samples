@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RLBehavior" format=3]
+
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/rl_behavior.gd" id="1_behavior"]
+[ext_resource type="Resource" path="res://samples/mini_football/agent/models/footballer_hard.rlmodel" id="2_model"]
+
+[resource]
+script = ExtResource("1_behavior")
+behavior_name = &"footballer"
+mode = 1
+model = ExtResource("2_model")
+decision_period = 5

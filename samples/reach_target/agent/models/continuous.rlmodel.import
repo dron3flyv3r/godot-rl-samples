@@ -1,0 +1,14 @@
+[remap]
+
+importer="godot_rl.rlmodel"
+type="Resource"
+uid="uid://bv3vd5u73j5p8"
+path="res://.godot/imported/continuous.rlmodel-2394079988465f7b59816416a6710d72.res"
+
+[deps]
+
+source_file="res://samples/reach_target/agent/models/continuous.rlmodel"
+dest_files=["res://.godot/imported/continuous.rlmodel-2394079988465f7b59816416a6710d72.res"]
+
+[params]
+

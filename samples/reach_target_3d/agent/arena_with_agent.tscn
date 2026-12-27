@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://samples/reach_target_3d/game/arena.tscn" id="1_arena"]
+[ext_resource type="Script" path="res://samples/reach_target_3d/agent/reach_agent.gd" id="2_agent"]
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/sensors/rl_ray_cast_sensor_3d.gd" id="3_rays"]
+[ext_resource type="Resource" path="res://samples/reach_target_3d/agent/reach.tres" id="4_behavior"]
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/generated/rl_reward_area_3d.gd" id="5_area"]
+[ext_resource type="Resource" path="res://samples/reach_target_3d/agent/reached.tres" id="6_reached"]
+[ext_resource type="Resource" path="res://samples/reach_target_3d/agent/hazard.tres" id="7_hazard"]
+
+[node name="ReachTarget3D" instance=ExtResource("1_arena")]
+
+[node name="Goal" parent="."]
+script = ExtResource("5_area")
+reward = 1.0
+source = ExtResource("6_reached")
+end_episode = true
+episode_result = 1
+
+[node name="Hazard" parent="."]
+script = ExtResource("5_area")
+reward = -1.0
+source = ExtResource("7_hazard")
+end_episode = true
+episode_result = 2
+
+[node name="Agent" type="Node3D" parent="Player" node_paths=PackedStringArray("arena")]
+script = ExtResource("2_agent")
+arena = NodePath("../..")
+behavior = ExtResource("4_behavior")
+max_decisions = 100
+step_penalty = 0.002
+
+[node name="Rays" type="Node3D" parent="Player/Agent"]
+script = ExtResource("3_rays")
+ray_count = 16
+spread_degrees = 360.0
+ray_length = 8.0
+detect_groups = Array[StringName]([&"wall", &"hazard"])
+collide_with_areas = true

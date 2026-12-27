@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://samples/color_pick/agent/arena_with_agent.tscn" id="1_color_pick"]
+[ext_resource type="PackedScene" path="res://samples/color_pick/game/stage.tscn" id="2_stage"]
+[ext_resource type="Script" path="res://samples/color_pick/agent/agent_view.gd" id="3_view"]
+
+[node name="Play" type="Node3D"]
+
+[node name="ColorPick" parent="." instance=ExtResource("1_color_pick")]
+
+[node name="Stage" parent="." instance=ExtResource("2_stage")]
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 8.5, 8)
+rotation_degrees = Vector3(-48, 0, 0)
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="Frame" type="ColorRect" parent="Overlay"]
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 282.0
+offset_bottom = 246.0
+color = Color(0.13, 0.17, 0.25, 1)
+
+[node name="AgentView" type="TextureRect" parent="Overlay" node_paths=PackedStringArray("eye")]
+texture_filter = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 276.0
+offset_bottom = 212.0
+expand_mode = 1
+script = ExtResource("3_view")
+eye = NodePath("../../ColorPick/Player/Agent/Eye")
+
+[node name="Caption" type="Label" parent="Overlay"]
+offset_left = 20.0
+offset_top = 216.0
+offset_right = 276.0
+offset_bottom = 242.0
+text = "What the agent sees"
+horizontal_alignment = 1

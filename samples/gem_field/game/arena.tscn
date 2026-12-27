@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://samples/gem_field/game/arena.gd" id="1_arena"]
+[ext_resource type="PackedScene" path="res://samples/gem_field/game/hazard.tscn" id="2_hazard"]
+
+[sub_resource type="RectangleShape2D" id="long_wall"]
+size = Vector2(528, 24)
+
+[sub_resource type="RectangleShape2D" id="side_wall"]
+size = Vector2(24, 480)
+
+[sub_resource type="CircleShape2D" id="player_shape"]
+radius = 13.0
+
+[sub_resource type="Gradient" id="tile_colors"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.94)
+colors = PackedColorArray(0.11, 0.13, 0.19, 1, 0.14, 0.165, 0.235, 1)
+
+[sub_resource type="GradientTexture2D" id="tile"]
+gradient = SubResource("tile_colors")
+width = 48
+height = 48
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Arena" type="Node2D"]
+script = ExtResource("1_arena")
+
+[node name="Walls" type="StaticBody2D" parent="." groups=["wall"]]
+
+[node name="Look" type="Polygon2D" parent="Walls"]
+color = Color(0.36, 0.41, 0.56, 1)
+polygon = PackedVector2Array(-264, -264, 264, -264, 264, 264, -264, 264)
+
+[node name="Edge" type="Polygon2D" parent="Walls"]
+color = Color(0.24, 0.28, 0.4, 1)
+polygon = PackedVector2Array(-245, -245, 245, -245, 245, 245, -245, 245)
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, -252)
+shape = SubResource("long_wall")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 252)
+shape = SubResource("long_wall")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-252, 0)
+shape = SubResource("side_wall")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(252, 0)
+shape = SubResource("side_wall")
+
+[node name="Floor" type="Polygon2D" parent="."]
+texture_repeat = 2
+texture = SubResource("tile")
+polygon = PackedVector2Array(-240, -240, 240, -240, 240, 240, -240, 240)
+
+[node name="Gems" type="Node2D" parent="."]
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Hazard1" parent="Hazards" instance=ExtResource("2_hazard")]
+position = Vector2(-150, -150)
+
+[node name="Hazard2" parent="Hazards" instance=ExtResource("2_hazard")]
+position = Vector2(150, -150)
+
+[node name="Hazard3" parent="Hazards" instance=ExtResource("2_hazard")]
+position = Vector2(150, 150)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+collision_layer = 4
+motion_mode = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Player"]
+shape = SubResource("player_shape")
+
+[node name="Look" type="Polygon2D" parent="Player"]
+color = Color(0.14, 0.36, 0.78, 1)
+polygon = PackedVector2Array(13, 0, 12.67, 2.893, 11.71, 5.64, 10.16, 8.105, 8.105, 10.16, 5.64, 11.71, 2.893, 12.67, 7.96e-16, 13, -2.893, 12.67, -5.64, 11.71, -8.105, 10.16, -10.16, 8.105, -11.71, 5.64, -12.67, 2.893, -13, 1.592e-15, -12.67, -2.893, -11.71, -5.64, -10.16, -8.105, -8.105, -10.16, -5.64, -11.71, -2.893, -12.67, -2.388e-15, -13, 2.893, -12.67, 5.64, -11.71, 8.105, -10.16, 10.16, -8.105, 11.71, -5.64, 12.67, -2.893)
+
+[node name="Face" type="Polygon2D" parent="Player/Look"]
+color = Color(0.36, 0.64, 1, 1)
+polygon = PackedVector2Array(11, -1, 10.72, 1.448, 9.911, 3.773, 8.6, 5.858, 6.858, 7.6, 4.773, 8.911, 2.448, 9.724, 6.736e-16, 10, -2.448, 9.724, -4.773, 8.911, -6.858, 7.6, -8.6, 5.858, -9.911, 3.773, -10.72, 1.448, -11, -1, -10.72, -3.448, -9.911, -5.773, -8.6, -7.858, -6.858, -9.6, -4.773, -10.91, -2.448, -11.72, -2.021e-15, -12, 2.448, -11.72, 4.773, -10.91, 6.858, -9.6, 8.6, -7.858, 9.911, -5.773, 10.72, -3.448)
+
+[node name="LeftEye" type="Polygon2D" parent="Player/Look"]
+color = Color(0.08, 0.12, 0.25, 1)
+polygon = PackedVector2Array(-1.8, -2, -2.095, -0.9, -2.9, -0.09474, -4, 0.2, -5.1, -0.09474, -5.905, -0.9, -6.2, -2, -5.905, -3.1, -5.1, -3.905, -4, -4.2, -2.9, -3.905, -2.095, -3.1)
+
+[node name="RightEye" type="Polygon2D" parent="Player/Look"]
+color = Color(0.08, 0.12, 0.25, 1)
+polygon = PackedVector2Array(6.2, -2, 5.905, -0.9, 5.1, -0.09474, 4, 0.2, 2.9, -0.09474, 2.095, -0.9, 1.8, -2, 2.095, -3.1, 2.9, -3.905, 4, -4.2, 5.1, -3.905, 5.905, -3.1)

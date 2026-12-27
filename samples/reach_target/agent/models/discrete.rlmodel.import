@@ -1,0 +1,14 @@
+[remap]
+
+importer="godot_rl.rlmodel"
+type="Resource"
+uid="uid://cqesvb4uq3cu3"
+path="res://.godot/imported/discrete.rlmodel-f42d0ddbe00a2d4feb8d7ab990109f39.res"
+
+[deps]
+
+source_file="res://samples/reach_target/agent/models/discrete.rlmodel"
+dest_files=["res://.godot/imported/discrete.rlmodel-f42d0ddbe00a2d4feb8d7ab990109f39.res"]
+
+[params]
+

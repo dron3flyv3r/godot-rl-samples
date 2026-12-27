@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/training/rl_academy.gd" id="1_academy"]
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/generated/rl_arena_copies_3d.gd" id="2_copies"]
+[ext_resource type="PackedScene" path="res://samples/color_pick/agent/arena_with_agent.tscn" id="3_color_pick"]
+[ext_resource type="PackedScene" path="res://samples/color_pick/game/stage.tscn" id="4_stage"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/Config/RLPpoConfig.cs" id="5_ppo"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/Config/RLAdamConfig.cs" id="6_adam"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/Stopping/RLStopAtReward.cs" id="7_stop"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/Evaluation/RLEvaluation.cs" id="8_evaluation"]
+
+[sub_resource type="Resource" id="adam"]
+script = ExtResource("6_adam")
+LearningRate = 0.0015
+
+[sub_resource type="Resource" id="ppo"]
+script = ExtResource("5_ppo")
+StepsPerUpdate = 4096
+BatchSize = 512
+Epochs = 6
+Gamma = 0.9
+Lambda = 0.5
+Optimizer = SubResource("adam")
+
+[node name="Training" type="Node"]
+script = ExtResource("1_academy")
+default_algorithm = SubResource("ppo")
+total_steps = 400000
+time_scale = 40.0
+
+[node name="Evaluation" type="Node" parent="."]
+script = ExtResource("8_evaluation")
+Every = 5
+Episodes = 128
+
+[node name="StopAtReward" type="Node" parent="."]
+script = ExtResource("7_stop")
+Reward = 1.8
+
+[node name="Arenas" type="Node3D" parent="."]
+script = ExtResource("2_copies")
+scene = ExtResource("3_color_pick")
+copies = 64
+spacing = 40.0
+
+[node name="Stage" parent="." instance=ExtResource("4_stage")]
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 8.5, 8)
+rotation_degrees = Vector3(-48, 0, 0)

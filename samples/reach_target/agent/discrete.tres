@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RLBehavior" format=3 uid="uid://bmiwrhdfwyekf"]
+
+[ext_resource type="Script" uid="uid://dtnlu4eavnnv7" path="res://addons/godot_rl/runtime/rl_behavior.gd" id="1_behavior"]
+[ext_resource type="Resource" uid="uid://cqesvb4uq3cu3" path="res://samples/reach_target/agent/models/discrete.rlmodel" id="2_model"]
+
+[resource]
+script = ExtResource("1_behavior")
+behavior_name = &"reach_target_discrete"
+mode = 1
+model = ExtResource("2_model")
+decision_period = 4

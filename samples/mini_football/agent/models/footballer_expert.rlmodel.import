@@ -1,0 +1,14 @@
+[remap]
+
+importer="godot_rl.rlmodel"
+type="Resource"
+uid="uid://clhnn351lad1x"
+path="res://.godot/imported/footballer_expert.rlmodel-8427d88f8daa99c88e30d7395f185ed8.res"
+
+[deps]
+
+source_file="res://samples/mini_football/agent/models/footballer_expert.rlmodel"
+dest_files=["res://.godot/imported/footballer_expert.rlmodel-8427d88f8daa99c88e30d7395f185ed8.res"]
+
+[params]
+

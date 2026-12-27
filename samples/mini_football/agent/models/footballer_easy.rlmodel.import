@@ -1,0 +1,14 @@
+[remap]
+
+importer="godot_rl.rlmodel"
+type="Resource"
+uid="uid://b1x7pj8e3q7xn"
+path="res://.godot/imported/footballer_easy.rlmodel-e77cb616f7f37e75ad717650c484ae5d.res"
+
+[deps]
+
+source_file="res://samples/mini_football/agent/models/footballer_easy.rlmodel"
+dest_files=["res://.godot/imported/footballer_easy.rlmodel-e77cb616f7f37e75ad717650c484ae5d.res"]
+
+[params]
+

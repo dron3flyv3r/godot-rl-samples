@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="RLModelSet" format=3]
+
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/inference/rl_model_set.gd" id="set"]
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/inference/rl_model_set_entry.gd" id="entry"]
+[ext_resource type="Resource" path="res://samples/mini_football/agent/models/footballer_easy.rlmodel" id="m0"]
+[ext_resource type="Resource" path="res://samples/mini_football/agent/models/footballer_normal.rlmodel" id="m1"]
+[ext_resource type="Resource" path="res://samples/mini_football/agent/models/footballer_hard.rlmodel" id="m2"]
+[ext_resource type="Resource" path="res://samples/mini_football/agent/models/footballer_expert.rlmodel" id="m3"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("entry")
+label = "Easy"
+rating = 1110.0
+models = Array[Resource]([ExtResource("m0")])
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("entry")
+label = "Normal"
+rating = 1275.0
+models = Array[Resource]([ExtResource("m1")])
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("entry")
+label = "Hard"
+rating = 1463.0
+models = Array[Resource]([ExtResource("m2")])
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("entry")
+label = "Expert"
+rating = 1576.0
+models = Array[Resource]([ExtResource("m3")])
+
+[resource]
+script = ExtResource("set")
+entries = Array[ExtResource("entry")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3")])

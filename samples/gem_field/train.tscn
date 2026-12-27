@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/training/rl_academy.gd" id="1_academy"]
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/generated/rl_arena_copies.gd" id="2_copies"]
+[ext_resource type="PackedScene" path="res://samples/gem_field/agent/arena_with_agent.tscn" id="3_collect"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/Config/RLAdamConfig.cs" id="4_adam"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/Config/RLPpoConfig.cs" id="5_ppo"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/Stopping/RLStopAtReward.cs" id="6_stop"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/MultiProcess/RLMultiProcess.cs" id="7_workers"]
+
+[sub_resource type="Resource" id="adam"]
+script = ExtResource("4_adam")
+LearningRate = 0.002
+
+[sub_resource type="Resource" id="ppo"]
+script = ExtResource("5_ppo")
+StepsPerUpdate = 8192
+BatchSize = 1024
+Epochs = 4
+EntropyCoef = 0.003
+Optimizer = SubResource("adam")
+
+[node name="Training" type="Node"]
+script = ExtResource("1_academy")
+default_algorithm = SubResource("ppo")
+total_steps = 1500000
+time_scale = 16.0
+progress_episodes = 500
+quit_when_done = 1
+
+[node name="Workers" type="Node" parent="."]
+script = ExtResource("7_workers")
+CopiesPerWorker = 1
+CopyCount = 8
+
+[node name="Arenas" type="Node2D" parent="."]
+script = ExtResource("2_copies")
+scene = ExtResource("3_collect")
+copies = 32
+spacing = 600.0
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(1500, 1500)
+zoom = Vector2(0.17, 0.17)
+
+[node name="StopAtReward" type="Node" parent="."]
+script = ExtResource("6_stop")
+Reward = 5.3

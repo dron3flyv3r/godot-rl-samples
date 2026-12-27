@@ -1,0 +1,14 @@
+[remap]
+
+importer="godot_rl.rlmodel"
+type="Resource"
+uid="uid://cwiirihveduoy"
+path="res://.godot/imported/footballer_hard.rlmodel-d1f419c50750a2b21bca7daa2be7d8d2.res"
+
+[deps]
+
+source_file="res://samples/mini_football/agent/models/footballer_hard.rlmodel"
+dest_files=["res://.godot/imported/footballer_hard.rlmodel-d1f419c50750a2b21bca7daa2be7d8d2.res"]
+
+[params]
+

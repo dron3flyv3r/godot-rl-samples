@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/training/rl_academy.gd" id="1_academy"]
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/generated/rl_arena_copies_3d.gd" id="2_copies"]
+[ext_resource type="PackedScene" path="res://samples/crate_push_3d/agent/arena_with_agent.tscn" id="3_push"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/Config/RLPpoConfig.cs" id="5_ppo"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/MultiProcess/RLMultiProcess.cs" id="6_workers"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/Stopping/RLStopAtReward.cs" id="7_stop"]
+[ext_resource type="Script" path="res://addons/godot_rl/training/Evaluation/RLEvaluation.cs" id="8_evaluation"]
+
+[sub_resource type="Resource" id="ppo"]
+script = ExtResource("5_ppo")
+
+[node name="Training" type="Node"]
+script = ExtResource("1_academy")
+default_algorithm = SubResource("ppo")
+total_steps = 3000000
+time_scale = 16.0
+progress_episodes = 100
+quit_when_done = 1
+
+[node name="Workers" type="Node" parent="."]
+script = ExtResource("6_workers")
+
+[node name="Evaluation" type="Node" parent="."]
+script = ExtResource("8_evaluation")
+Every = 20
+Episodes = 24
+
+[node name="Arenas" type="Node3D" parent="."]
+script = ExtResource("2_copies")
+scene = ExtResource("3_push")
+copies = 16
+spacing = 16.0
+
+[node name="Light" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 40, 0)
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 24, 40, 24)
+
+[node name="StopAtReward" type="Node" parent="."]
+script = ExtResource("7_stop")
+Reward = 1.8

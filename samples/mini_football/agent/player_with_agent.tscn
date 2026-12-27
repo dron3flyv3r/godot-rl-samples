@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://samples/mini_football/game/football_player.tscn" id="player"]
+[ext_resource type="Script" path="res://samples/mini_football/agent/football_agent.gd" id="agent"]
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/generated/rl_team_sensor_2d.gd" id="sensor"]
+[ext_resource type="Resource" path="res://samples/mini_football/agent/footballer.tres" id="behavior"]
+
+[node name="Player" instance=ExtResource("player")]
+
+[node name="Agent" type="Node2D" parent="."]
+script = ExtResource("agent")
+behavior = ExtResource("behavior")
+
+[node name="Others" type="Node2D" parent="Agent"]
+script = ExtResource("sensor")
+max_teammates = 2
+max_opponents = 3
+sight_range = 650.0
+top_speed = 170.0

@@ -1,0 +1,14 @@
+[remap]
+
+importer="godot_rl.rlmodel"
+type="Resource"
+uid="uid://eigdn6b5bhsh"
+path="res://.godot/imported/crate_push_3d.rlmodel-e80e38106fdeace1e5b28c9e69ca18ec.res"
+
+[deps]
+
+source_file="res://samples/crate_push_3d/agent/models/crate_push_3d.rlmodel"
+dest_files=["res://.godot/imported/crate_push_3d.rlmodel-e80e38106fdeace1e5b28c9e69ca18ec.res"]
+
+[params]
+

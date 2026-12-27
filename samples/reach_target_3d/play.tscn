@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://samples/reach_target_3d/agent/arena_with_agent.tscn" id="1_reach"]
+
+[node name="Play" type="Node3D"]
+
+[node name="ReachTarget3D" parent="." instance=ExtResource("1_reach")]
+
+[node name="Light" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 10, 0)
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 13, 8)

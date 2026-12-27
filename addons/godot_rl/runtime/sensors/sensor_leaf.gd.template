@@ -1,0 +1,87 @@
+#leaf RLSensor extends Node
+#leaf RLSensor2D extends Node2D
+#leaf RLSensor3D extends Node3D
+@tool
+class_name {{class}}
+extends {{base}}
+## A node under an agent that adds to what the agent sees. Extend it and override _write() to make a sensor of your own.
+##
+## Generated from runtime/sensors/sensor_leaf.gd.template, the one place the sensor protocol is written for GDScript.
+## runtime_cs/Sensors/sensor_leaf.cs.template is its C# twin. RLSensor, RLSensor2D and RLSensor3D share their API and
+## differ only in their base ({{base}} here); the 2D and 3D sensors have a position, for rays and areas that follow
+## the body.
+##
+## An agent finds every sensor below it by this protocol and writes it before its own _collect_observations(); the
+## keys' names get the sensor's node name in front as a key segment ("coin_sensor/distance"). Every decision must write
+## the same number of values. The sensor declares them up front: by default its static RLObservationKey variables;
+## override _declare() when they follow its settings (a ray count).
+## [codeblock]
+## extends RLSensor3D
+## static var DISTANCE := RLObservationKey.scalar(&"distance", 0.0, 20.0)
+## func _write(obs: RLObservationWriter) -> void:
+##     obs.add(DISTANCE, global_position.distance_to(target.global_position))
+## [/codeblock]
+
+const SensorContract := preload("res://addons/godot_rl/runtime/sensors/sensor_contract.gd")
+
+## On: the agent above writes this sensor by itself, before its own _collect_observations(). Off: add it there
+## yourself with obs.add_sensor(), at every decision; the sensor stays below the agent.
+@export var auto_collect := true
+
+## The agent this sensor is writing for. Set before every _write(); not yet set in _declare().
+var agent: Node
+
+
+## Write what the sensor sees, with obs.add(key, value). Runs when the agent observes; write as many values every time.
+func _write(_obs: RLObservationWriter) -> void:
+	pass
+
+
+# docs: hook
+## Override this to ask for something slow that several sensors can share. It runs on every sensor of every agent about to
+## observe, before any of them runs _write().
+func _prepare() -> void:
+	pass
+
+
+# docs: hook
+## Override this to return true when the sensor reads drawn pixels. The game must then run in a window, not headless.
+func _needs_rendering() -> bool:
+	return false
+
+
+# docs: hook
+## Override this when the number of values follows a setting: call declaration.add() with each key _write() writes.
+## Without it, the script's static RLObservationKey variables are declared. It also runs in the editor, without the
+## game, so use only the sensor's own settings here.
+##
+## The editor shows the network from the declaration, and a session checks it against what is written
+## (observation.undeclared).
+func _declare(declaration: RLObservationDeclaration) -> void:
+	declaration.add_static_keys(get_script())
+
+
+## The sensor protocol (SensorContract.WRITE): called by RLObservationWriter.add_sensor().
+func _rl_sensor_write(writer: RLObservationWriter, for_agent: Node) -> void:
+	agent = for_agent
+	_write(writer)
+
+
+## The sensor protocol (SensorContract.PREPARE).
+func _rl_sensor_prepare() -> void:
+	_prepare()
+
+
+## The sensor protocol (SensorContract.NEEDS_RENDERING).
+func _rl_sensor_needs_rendering() -> bool:
+	return _needs_rendering()
+
+
+## The sensor protocol (SensorContract.AUTO_COLLECT).
+func _rl_sensor_auto_collect() -> bool:
+	return auto_collect
+
+
+## The sensor protocol (SensorContract.DECLARE): called by RLObservationDeclaration.add_sensor().
+func _rl_sensor_declare(declaration: RLObservationDeclaration) -> void:
+	_declare(declaration)

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://samples/gem_field/game/arena.tscn" id="1_arena"]
+[ext_resource type="Script" path="res://samples/gem_field/agent/gem_agent.gd" id="2_agent"]
+[ext_resource type="Resource" path="res://samples/gem_field/agent/gem_field.tres" id="3_behavior"]
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/sensors/rl_grid_sensor_2d.gd" id="4_grid"]
+
+[node name="GemField" instance=ExtResource("1_arena")]
+
+[node name="Agent" type="Node2D" parent="Player" node_paths=PackedStringArray("arena")]
+script = ExtResource("2_agent")
+arena = NodePath("../..")
+behavior = ExtResource("3_behavior")
+max_decisions = 150
+step_penalty = 0.01
+
+[node name="Grid" type="Node2D" parent="Player/Agent"]
+script = ExtResource("4_grid")
+cell_size = 24.0
+grid_size = Vector2i(25, 25)
+detect_groups = Array[StringName]([&"hazard", &"gem", &"wall"])
+collision_mask = 3
+collide_with_areas = true

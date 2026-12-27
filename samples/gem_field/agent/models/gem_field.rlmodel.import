@@ -1,0 +1,14 @@
+[remap]
+
+importer="godot_rl.rlmodel"
+type="Resource"
+uid="uid://jvoydgx3gpj6"
+path="res://.godot/imported/gem_field.rlmodel-c537d30882933f32adeac6bec9419a52.res"
+
+[deps]
+
+source_file="res://samples/gem_field/agent/models/gem_field.rlmodel"
+dest_files=["res://.godot/imported/gem_field.rlmodel-c537d30882933f32adeac6bec9419a52.res"]
+
+[params]
+

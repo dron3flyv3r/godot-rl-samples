@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RLBehavior" format=3]
+
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/rl_behavior.gd" id="1_behavior"]
+[ext_resource type="Script" path="res://addons/godot_rl/presets/networks/rl_conv_network.gd" id="2_network"]
+[ext_resource type="Resource" path="res://samples/gem_field/agent/models/gem_field.rlmodel" id="3_model"]
+
+[sub_resource type="Resource" id="network"]
+script = ExtResource("2_network")
+conv_channels = Array[int]([8, 16])
+hidden_layers = Array[int]([64])
+activation = &"relu"
+
+[resource]
+script = ExtResource("1_behavior")
+behavior_name = &"gem_field"
+mode = 1
+model = ExtResource("3_model")
+decision_period = 6
+network = SubResource("network")

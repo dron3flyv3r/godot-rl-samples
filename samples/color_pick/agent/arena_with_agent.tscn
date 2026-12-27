@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://samples/color_pick/game/arena.tscn" id="1_arena"]
+[ext_resource type="Script" path="res://samples/color_pick/agent/color_pick_agent.gd" id="2_agent"]
+[ext_resource type="Script" path="res://addons/godot_rl/runtime/sensors/rl_camera_sensor_3d.gd" id="3_camera"]
+[ext_resource type="Resource" path="res://samples/color_pick/agent/color_pick.tres" id="4_behavior"]
+
+[node name="ColorPick" instance=ExtResource("1_arena")]
+
+[node name="Agent" type="Node3D" parent="Player" node_paths=PackedStringArray("arena")]
+script = ExtResource("2_agent")
+arena = NodePath("../..")
+behavior = ExtResource("4_behavior")
+max_decisions = 30
+step_penalty = 0.005
+
+[node name="Eye" type="Node3D" parent="Player/Agent"]
+position = Vector3(0, 8, 5.5)
+rotation_degrees = Vector3(-52, 0, 0)
+script = ExtResource("3_camera")
+image_size = Vector2i(64, 48)
+fov = 70.0
+far = 20.0

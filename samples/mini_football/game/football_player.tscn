@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://samples/mini_football/game/football_player.gd" id="player"]
+
+[sub_resource type="CircleShape2D" id="circle"]
+radius = 14.0
+
+[node name="Player" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("player")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("circle")
